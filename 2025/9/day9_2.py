@@ -49,38 +49,39 @@ for i in input:
 
 
 def check_corners(x1, y1, x2, y2):
-    corners_found = 0
-    for point in points:
-        if (x2 > x1) and (y2 > y1):
-            
-                if (point[0] <= x1) and (point[1] >= y2):
-                    corners_found += 1
-                if (point[0] >= x2) and (point[1] <= y1):
-                    corners_found += 1
-        
-        elif (x2 < x1) and (y2 > y1):
-            
-                if (point[0] <= x2) and (point[1] <= y1):
-                    corners_found += 1
-                if (point[0] >= x1) and (point[1] >= y2):
-                    corners_found += 1
-        
-        elif (x2 < x1) and (y2 < y1):
-            
-                if (point[0] <= x2) and (point[1] >= y1):
-                    corners_found += 1
-                if (point[0] >= x1) and (point[1] <= y2):
-                    corners_found += 1
-        
-        elif (x2 > x1) and (y2 < y1):
-            
-                if (point[0] <= x1) and (point[1] <= y2):
-                    corners_found += 1
-                if (point[0] >= x2) and (point[1] >= y1):
-                    corners_found += 1
+    corner_1 = False
+    corner_2 = False
+
+    if (x2 > x1) and (y2 > y1): 
+        for point in points:
+            if (point[0] <= x1) and (point[1] >= y2):
+                corner_1 = True
+            if (point[0] >= x2) and (point[1] <= y1):
+                corner_2 = True
+    
+    elif (x2 < x1) and (y2 > y1): 
+        for point in points:
+            if (point[0] <= x2) and (point[1] <= y1):
+                corner_1 = True
+            if (point[0] >= x1) and (point[1] >= y2):
+                corner_2 = True
+    
+    elif (x2 < x1) and (y2 < y1): 
+        for point in points:
+            if (point[0] <= x2) and (point[1] >= y1):
+                corner_1 = True
+            if (point[0] >= x1) and (point[1] <= y2):
+                corner_2 = True
+    
+    elif (x2 > x1) and (y2 < y1): 
+        for point in points:
+            if (point[0] <= x1) and (point[1] <= y2):
+                corner_1 = True
+            if (point[0] >= x2) and (point[1] >= y1):
+                corner_2 = True
                     
-    print(corners_found)
-    if corners_found >= 2:
+   
+    if corner_1 and corner_2:
         return True
     else:
         return False
@@ -96,9 +97,11 @@ for i in range(n):
         if area <= maxArea:
             continue
         elif (area > maxArea):
-            x1, y1 = points[i][0], points[j][0]
-            x2, y2 = points[i][1], points[j][1]
+            x1, y1 = points[i][0], points[i][1]
+            x2, y2 = points[j][0], points[j][1]
             if check_corners(x1, y1, x2, y2):
+                print(x1, y1, x2, y2)
+                print(area)
                 maxArea = area
 
 print(maxArea)
